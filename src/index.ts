@@ -79,7 +79,7 @@ interface IRepo {
     { label: '🌙 Night', commits: night },
   ];
 
-  const lines = oneDay.reduce((prev, cur) => {
+  const lines = oneDay.map(cur => {
     const percent = cur.commits / sum * 100;
     const line = [
       `${cur.label}`.padEnd(10),
@@ -88,8 +88,8 @@ interface IRepo {
       String(percent.toFixed(1)).padStart(5) + '%',
     ];
 
-    return [...prev, line.join(' ')];
-  }, []);
+    return line.join(' ');
+  });
 
   /**
    * Finally, write into gist
